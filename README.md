@@ -1,5 +1,7 @@
 # Mondialis
 
+![Mondialis](assets/banner.jpg)
+
 A world worth exploring: new terrain, biomes and structures, allay companions, cooking, building and machines, all server-side.
 
 Mondialis is a server modpack built around one idea: a world you want to explore. Terralith and Tectonic reshape the land, and over twenty structure mods fill it with towers, ruins, villages and underwater cities. Deep river canyons with snowy peaks run through it all.
