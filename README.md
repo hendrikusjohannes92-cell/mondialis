@@ -26,7 +26,7 @@ Everything runs on the server. Players join with a plain vanilla Minecraft 26.3 
 | Quality of life | Vein mining, sleeping skips the night, pets that follow you through teleports, chat styling, an in-game item guide | VeinMiner, SleepWarp, Proper Pet TP, Styled Chat, Polydex |
 | Performance | Runs smoothly with a full world | Lithium, FerriteCore, Krypton, Structure Layout Optimizer, Chunky, spark |
 
-Polymer and its patches make every mod work with an unmodded client. Mondialis Fixes, our second bundled mod, fixes a startup crash that PolyDecorations sometimes causes.
+Polymer and its patches make every mod work with an unmodded client. Mondialis Fixes, our second bundled mod, fixes a startup crash that PolyDecorations sometimes causes and lets Plushables work for vanilla players through Polymer. Its source is in `helper-mods/mondialis-fixes`.
 
 ## Setting up a server
 
@@ -40,7 +40,7 @@ Mondialis is a server pack. Players need nothing but a vanilla Minecraft 26.3 cl
 | RAM | 6 GB minimum, 8 GB recommended (`-Xmx8G`) |
 | Players | 8 slots by default; more with more RAM |
 
-1. Download `Mondialis-0.2.0.mrpack` and install it as a server: the Modrinth App, mrpack-install, or any launcher that can export a server.
+1. Download `Mondialis-0.2.2.mrpack` and install it as a server: the Modrinth App, mrpack-install, or any launcher that can export a server.
 2. Start the server once, so it writes its config files, then accept the EULA.
 3. Optional: pre-generate the area around spawn with Chunky (`/chunky radius 2000`, `/chunky start`). Exploring is smoother afterwards.
 4. Optional, for allays that chat freely: run a local AI model with Ollama and set `llmUrl` and `llmModel` in `config/allay_companions.json`. Without it, the allays still understand all their commands. They only lose free conversation.
@@ -49,4 +49,4 @@ The canyons appear only in new worlds. An existing world keeps its terrain, and 
 
 ## Credits and license
 
-Mondialis is made by Studio Drikus. The pack's own work is under the MIT license: the mod selection, the configs, Allay Companions and Mondialis Fixes. Every other mod keeps its own license and is downloaded from its author's Modrinth page. None of them are rehosted in the pack. Huge thanks to all the mod authors, and to Polymer and Polymania for showing what a server-side pack can be.
+Mondialis is made by Studio Drikus. The pack's own work is under the MIT license: the mod selection, the configs, Allay Companions and Mondialis Fixes (its Plushables part is GPL-3.0, like Plushables itself). Every other mod keeps its own license and is downloaded from its author's Modrinth page. None of them are rehosted in the pack. Huge thanks to all the mod authors, and to Polymer and Polymania for showing what a server-side pack can be.

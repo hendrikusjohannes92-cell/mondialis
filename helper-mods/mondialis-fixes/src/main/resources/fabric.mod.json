@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mondialis_fixes",
+  "version": "${version}",
+  "name": "Mondialis Fixes",
+  "description": "Small compatibility fixes for the Mondialis modpack. Fixes a random startup crash when PolyDecorations is loaded with many other mods, and makes Plushables work for players with a plain vanilla client (through Polymer).",
+  "authors": ["Studio Drikus"],
+  "license": ["MIT", "GPL-3.0-only"],
+  "environment": "*",
+  "entrypoints": { "main": ["nl.studiodrikus.mondialisfixes.MondialisFixes"] },
+  "mixins": ["mondialis_fixes.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "26.3", "fabric-api": "*" },
+  "suggests": { "plushables": "*", "polymer-core": "*" }
+}
