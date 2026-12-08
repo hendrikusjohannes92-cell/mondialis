@@ -5,7 +5,7 @@ A small helper mod for the [Mondialis](https://github.com/hendrikusjohannes92-ce
 What it does:
 
 - **PolyDecorations startup fix.** Fixes a random crash at startup when PolyDecorations is loaded together with many other mods.
-- **Plushables for vanilla players.** [Plushables](https://modrinth.com/mod/plushables) by khazoda normally needs the mod on the player's computer too. With this helper (and [Polymer](https://modrinth.com/mod/polymer)) the server handles it: players join without installing anything, and each plushie shows its own model, turned the way it was placed. Only runs when Plushables and Polymer are both installed.
+- **Plushables for vanilla players.** [Plushables](https://modrinth.com/mod/plushables) by khazoda normally needs the mod on the player's computer too. With this helper (and [Polymer](https://modrinth.com/mod/polymer)) the server handles it: players join without installing anything, and each plushie shows its own model. A plushie you place on a floor or under a ceiling looks at you, the way droppers and pistons do. Only runs when Plushables and Polymer are both installed.
 
 Plushables itself stays exactly as it is: nothing of it is copied into this mod. Its models, textures and sounds reach players through the server resource pack Polymer already sends, under Plushables' own licence (CC BY-NC-SA 4.0).
 

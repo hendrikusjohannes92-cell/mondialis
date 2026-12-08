@@ -8,7 +8,7 @@
   "license": ["MIT", "GPL-3.0-only"],
   "environment": "*",
   "entrypoints": { "main": ["nl.studiodrikus.mondialisfixes.MondialisFixes"] },
-  "mixins": ["mondialis_fixes.mixins.json"],
+  "mixins": ["mondialis_fixes.mixins.json", "mondialis_fixes.plushables.mixins.json"],
   "depends": { "fabricloader": ">=0.20.0", "minecraft": "26.3", "fabric-api": "*" },
   "suggests": { "plushables": "*", "polymer-core": "*" }
 }

@@ -3,8 +3,8 @@
  * server that players join with a plain vanilla client. This file is licensed GPL-3.0, like Plushables itself.
  *
  * Nothing of Plushables is copied: its own jar stays as it is. Its entries are marked for Polymer as they are registered:
- *  - each plushie block shows up for a player as an invisible player head (its hit box) with the plushie's own model on
- *    an item display above it, turned the way the plushie stands;
+ *  - each plushie block shows up for a player as an invisible low block (its hit box) with the plushie's own model on
+ *    an item display, turned the way the plushie stands;
  *  - each item shows up as a plain item that carries the plushie's own item model;
  *  - its block entity and sounds stay on the server;
  *  - its models, textures, sounds and names go to players in the server resource pack Polymer sends anyway.
@@ -12,10 +12,11 @@
 package nl.studiodrikus.mondialisfixes.plushables;
 
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
-import eu.pb4.polymer.core.api.block.PolymerHeadBlock;
+import eu.pb4.polymer.blocks.api.BlockModelType;
+import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
+import eu.pb4.polymer.blocks.api.PolymerTexturedBlock;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import eu.pb4.polymer.core.api.other.PolymerSoundEvent;
-import eu.pb4.polymer.core.api.utils.PolymerUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.virtualentity.api.BlockWithElementHolder;
 import eu.pb4.polymer.virtualentity.api.ElementHolder;
@@ -34,8 +35,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SkullBlock;
-import net.minecraft.world.level.block.WallSkullBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.joml.Quaternionf;
@@ -54,6 +53,7 @@ public final class PlushablesPolymer {
     public static void init() {
         PolymerResourcePackUtils.addModAssets(NS);
         PolymerResourcePackUtils.markAsRequired();
+        requestHitBoxes();
         watch(BuiltInRegistries.BLOCK, PlushablesPolymer::block);
         watch(BuiltInRegistries.ITEM, PlushablesPolymer::item);
         watch(BuiltInRegistries.SOUND_EVENT, PlushablesPolymer::sound);
@@ -74,16 +74,16 @@ public final class PlushablesPolymer {
 
     // ------------------------------------------------------------------ blocks
     static void block(Identifier id, Block b) {
-        PolymerBlockUtils.registerOverlay(b, new Head());
+        PolymerBlockUtils.registerOverlay(b, new HitBox());
         BlockWithElementHolder.registerOverlay(b, new Model());
         blocks++;
     }
 
-    /** where the plushie is fixed: "attachment" (the face it sits against) and "rotation" (0-15) */
+    /** where the plushie is fixed: "attachment" (the face of the block it was placed on: UP on a floor) and "rotation" (0-3) */
     @SuppressWarnings("unchecked")
     static Direction attachment(BlockState s) {
         Property<?> p = s.getBlock().getStateDefinition().getProperty("attachment");
-        return p == null ? Direction.DOWN : (Direction) s.getValue((Property<Direction>) p);
+        return p == null ? Direction.UP : (Direction) s.getValue((Property<Direction>) p);
     }
     @SuppressWarnings("unchecked")
     static int rotation(BlockState s) {
@@ -91,14 +91,31 @@ public final class PlushablesPolymer {
         return p == null ? 0 : (Integer) s.getValue((Property<Integer>) p);
     }
 
-    /** the hit box players see: a player head with no skin, so the plushie can be aimed at, hit and broken */
-    static final class Head implements PolymerHeadBlock {
-        @Override public String getPolymerSkinValue(BlockState s, BlockPos pos, PacketContext ctx) { return PolymerUtils.NO_TEXTURE_HEAD_VALUE; }
+    /**
+     * The hit box players see: an invisible block from Polymer's own pool (an empty model sent in the resource pack),
+     * a low block on floors and walls and a thin chain under a ceiling, so the plushie can be aimed at and broken.
+     */
+    static BlockState floor, floorWet, ceiling, ceilingWet;
+    static void requestHitBoxes() {
+        // campfire and chain shapes: they never hide the faces of the blocks around them and give no light
+        floor = PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE);
+        floorWet = PolymerBlockResourceUtils.requestEmpty(BlockModelType.CAMPFIRE_WATERLOGGED);
+        ceiling = PolymerBlockResourceUtils.requestEmpty(BlockModelType.CHAIN_Y);
+        ceilingWet = PolymerBlockResourceUtils.requestEmpty(BlockModelType.CHAIN_Y_WATERLOGGED);
+    }
+    @SuppressWarnings("unchecked")
+    static boolean wet(BlockState s) {
+        Property<?> p = s.getBlock().getStateDefinition().getProperty("waterlogged");
+        return p != null && (Boolean) s.getValue((Property<Boolean>) p);
+    }
+    static final class HitBox implements PolymerTexturedBlock {
         @Override public BlockState getPolymerBlockState(BlockState s, PacketContext ctx) {
-            Direction a = attachment(s);
-            if (a.getAxis().isHorizontal()) return Blocks.PLAYER_WALL_HEAD.defaultBlockState().setValue(WallSkullBlock.FACING, a.getOpposite());
-            return Blocks.PLAYER_HEAD.defaultBlockState().setValue(SkullBlock.ROTATION, (rotation(s) * 4) & 15);
+            boolean up = attachment(s) == Direction.DOWN, w = wet(s);  // "attachment" is the face that was clicked: DOWN = under a ceiling
+            BlockState b = up ? (w ? ceilingWet : ceiling) : (w ? floorWet : floor);
+            return b != null ? b : Blocks.BARRIER.defaultBlockState();
         }
+        // breaking it shows soft white wool bits and sounds, not the stand-in block's
+        @Override public BlockState getPolymerBreakEventBlockState(BlockState s, PacketContext ctx) { return Blocks.WOOL.white().defaultBlockState(); }
     }
 
     /** the plushie itself: its own model on an item display, turned the way the block stands */
@@ -116,18 +133,17 @@ public final class PlushablesPolymer {
     }
 
     /**
-     * How the placed plushie is turned compared with one standing on the floor unturned (the way its model is drawn),
-     * using Plushables' own orientation, the same one its hit box and its own client model use.
+     * How the placed plushie is turned. The models are drawn standing on the floor with their face to the south; Plushables stores
+     * which way the placed one looks ("front", from where you clicked) and which face it is fixed to ("attachment").
+     * Model up goes to the attachment side, the face (south) to the front, so it is always a plain turn, never a mirror.
      */
     static Quaternionf orientation(BlockState s) {
-        org.joml.Matrix3f placed = frame(attachment(s), rotation(s)), floor = frame(Direction.DOWN, 0);
-        return placed.mul(floor.transpose()).getNormalizedRotation(new Quaternionf());
+        var o = com.khazoda.plushables.block.util.VoxelShapeHelper.Orientation.of(attachment(s), rotation(s));
+        org.joml.Vector3f up = vec(o.attachment()), south = vec(o.front());
+        org.joml.Vector3f east = new org.joml.Vector3f(up).cross(south);
+        return new org.joml.Matrix3f(east, up, south).getNormalizedRotation(new Quaternionf());
     }
-    static org.joml.Matrix3f frame(Direction attachment, int rotation) {
-        var o = com.khazoda.plushables.block.util.VoxelShapeHelper.Orientation.of(attachment, rotation);
-        net.minecraft.world.phys.Vec3 x = o.transformVector(1, 0, 0), y = o.transformVector(0, 1, 0), z = o.transformVector(0, 0, 1);
-        return new org.joml.Matrix3f((float) x.x, (float) x.y, (float) x.z, (float) y.x, (float) y.y, (float) y.z, (float) z.x, (float) z.y, (float) z.z);
-    }
+    static org.joml.Vector3f vec(Direction d) { return new org.joml.Vector3f(d.getStepX(), d.getStepY(), d.getStepZ()); }
 
     // ------------------------------------------------------------------ items, sounds, block entities, tabs
     static void item(Identifier id, Item it) {
