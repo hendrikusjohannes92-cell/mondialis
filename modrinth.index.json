@@ -1236,19 +1236,19 @@
    }
   },
   {
-   "path": "mods/allay-companions-1.2.0+26.3.jar",
+   "path": "mods/allay-companions-1.2.1+26.3.jar",
    "hashes": {
-    "sha1": "74eebe035535db8b84443109ad38847c64c571d6",
-    "sha512": "022591b6785e0bf790169a822c6b45bd68c0c38a688879815c5159e351dcf010ddca76de8513a37dd2eb033e7b96d1de591d8318e8a1fd70594f88c3d607a95c"
+    "sha1": "314548d4cd4686b98aa8887e1fe076d665648b9e",
+    "sha512": "885147105945e72ccf3bf413363a67b4972c8dd41a743266970cff8fc49cca121a6d274680ed3925c7877c7a1beaa5fefbea1cbce85c258a64da1b1e7f82e537"
    },
    "env": {
     "client": "optional",
     "server": "required"
    },
    "downloads": [
-    "https://cdn.modrinth.com/data/FtFsOvFm/versions/zdXEiZZO/allay-companions-1.2.0%2B26.3.jar"
+    "https://cdn.modrinth.com/data/FtFsOvFm/versions/PQ1vUQY9/allay-companions-1.2.1%2B26.3.jar"
    ],
-   "fileSize": 675285
+   "fileSize": 675645
   }
  ],
  "dependencies": {
