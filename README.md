@@ -40,7 +40,7 @@ Mondialis is a server pack. Players need nothing but a vanilla Minecraft 26.3 cl
 | RAM | 6 GB minimum, 8 GB recommended (`-Xmx8G`) |
 | Players | 8 slots by default; more with more RAM |
 
-1. Download `Mondialis-0.2.3.mrpack` and install it as a server: the Modrinth App, mrpack-install, or any launcher that can export a server.
+1. Download `Mondialis-0.2.4.mrpack` and install it as a server: the Modrinth App, mrpack-install, or any launcher that can export a server.
 2. Start the server once, so it writes its config files, then accept the EULA.
 3. Optional: pre-generate the area around spawn with Chunky (`/chunky radius 2000`, `/chunky start`). Exploring is smoother afterwards.
 4. Optional, for allays that chat freely: run a local AI model with Ollama and set `llmUrl` and `llmModel` in `config/allay_companions.json`. Without it, the allays still understand all their commands. They only lose free conversation.
