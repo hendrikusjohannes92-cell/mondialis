@@ -3,7 +3,7 @@
   "id": "mondialis_fixes",
   "version": "${version}",
   "name": "Mondialis Fixes",
-  "description": "Small compatibility fixes for the Mondialis modpack. Fixes a random startup crash when PolyDecorations is loaded with many other mods, and makes Plushables work for players with a plain vanilla client (through Polymer).",
+  "description": "Small compatibility fixes for the Mondialis modpack. Fixes a random startup crash when PolyDecorations is loaded with many other mods, gives a few blocks from other mods their missing drops, and makes Plushables work for players with a plain vanilla client (through Polymer).",
   "authors": ["Studio Drikus"],
   "license": ["MIT", "GPL-3.0-only"],
   "environment": "*",

@@ -1,7 +1,7 @@
 {
  "formatVersion": 1,
  "game": "minecraft",
- "versionId": "0.2.5",
+ "versionId": "0.2.6",
  "name": "Mondialis",
  "summary": "A world worth exploring: new terrain, biomes and structures, allay companions, cooking, building and machines, all server-side.",
  "files": [
@@ -1236,19 +1236,19 @@
    }
   },
   {
-   "path": "mods/allay-companions-1.3.1+26.3.jar",
+   "path": "mods/allay-companions-1.3.4+26.3.jar",
    "hashes": {
-    "sha1": "50169f396a4f22a5b7d849a3728435489b483621",
-    "sha512": "21117bf17168a5fca6ba6a1e778f51e51fa434d0022719ea03400658b76574649ab519853042eb03dfe6e4545a7a88f88580c569b7ace72a3b4b8b3ffc0948ed"
+    "sha1": "264c0cde13f5354b554b02e265d6d30c8dde8d9e",
+    "sha512": "8d2cef5f1ecf9e122a2b2970fdaee68746da7c2a34b091d9e43163bb7e2f49fe62f725d93daba2f1c6b54341d2453c7937a581804468c7211233104a16945527"
    },
    "env": {
     "client": "optional",
     "server": "required"
    },
    "downloads": [
-    "https://cdn.modrinth.com/data/FtFsOvFm/versions/Gzkf8U0Y/allay-companions-1.3.1%2B26.3.jar"
+    "https://cdn.modrinth.com/data/FtFsOvFm/versions/4woTZ9Gc/allay-companions-1.3.4%2B26.3.jar"
    ],
-   "fileSize": 690299
+   "fileSize": 789940
   }
  ],
  "dependencies": {
