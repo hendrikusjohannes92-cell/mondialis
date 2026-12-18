@@ -1,6 +1,6 @@
 # Mondialis
 
-![Mondialis](assets/banner.jpg)
+
 
 A world worth exploring: new terrain, biomes and structures, allay companions, cooking, building and machines, all server-side.
 
